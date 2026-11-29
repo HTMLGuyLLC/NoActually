@@ -18,7 +18,7 @@ pub enum Msg {
     Stop(mpsc::Sender<()>),
 }
 
-const SAFETY_NET: Duration = Duration::from_secs(5 * 60);
+const SAFETY_NET: Duration = Duration::from_mins(5);
 const DEBOUNCE: Duration = Duration::from_secs(2);
 /// Live tracking checks at most this often while an AI tool is writing: a busy session rewrites
 /// its files every few seconds, and scores don't need to move that fast. "Check now" and consent

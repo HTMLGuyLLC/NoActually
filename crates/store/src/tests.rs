@@ -57,7 +57,7 @@ fn stats(s: &Store) -> Stats {
 }
 
 /// A chat that has gone quiet, so its last message is final.
-const SETTLED: StdDuration = StdDuration::from_secs(20 * 60);
+const SETTLED: StdDuration = StdDuration::from_mins(20);
 
 fn claude_code(dir: &tempfile::TempDir) -> Vec<Box<dyn Source>> {
     vec![sources::claude_code_at(dir.path().to_path_buf())]
@@ -389,7 +389,7 @@ fn quiet_files_count_their_last_unanswered_message() {
     s.allow("claude-code", None).unwrap();
     let all = claude_code(&dir);
     assert_eq!(sync(&mut s, &all).unwrap().messages, 0, "still being written");
-    set_mtime_ago(&path, StdDuration::from_secs(20 * 60));
+    set_mtime_ago(&path, StdDuration::from_mins(20));
     let r = sync(&mut s, &all).unwrap();
     assert_eq!((r.messages, r.corrections), (1, 1), "a quiet file is final");
     assert_eq!(sync(&mut s, &all).unwrap().files_read, 0);

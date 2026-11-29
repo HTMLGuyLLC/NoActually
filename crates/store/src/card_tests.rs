@@ -88,7 +88,7 @@ struct Lab {
 }
 
 /// A chat that has gone quiet, so its last message is final.
-const SETTLED: StdDuration = StdDuration::from_secs(20 * 60);
+const SETTLED: StdDuration = StdDuration::from_mins(20);
 
 impl Lab {
     fn new() -> Self {

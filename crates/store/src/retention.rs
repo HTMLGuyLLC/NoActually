@@ -112,7 +112,7 @@ pub(crate) const REDACTION_KEY: &str = "redaction_version";
 
 /// Kept beside the database. Deleting text removes it, and the next pass writes a new one.
 pub const BACKUP_FILE: &str = "noactually-backup.db";
-const BACKUP_EVERY: std::time::Duration = std::time::Duration::from_secs(24 * 60 * 60);
+const BACKUP_EVERY: std::time::Duration = std::time::Duration::from_hours(24);
 
 impl Store {
     /// The retention settings, or the defaults if never set. A saved value that can't be read

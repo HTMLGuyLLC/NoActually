@@ -9,7 +9,7 @@ use std::path::PathBuf;
 use std::time::{Duration, SystemTime};
 
 /// A file untouched this long is done: its last unanswered message is counted as-is.
-const QUIET: Duration = Duration::from_secs(15 * 60);
+const QUIET: Duration = Duration::from_mins(15);
 /// Files parsed in parallel before their results are written. Bounds memory on a big backfill.
 const CHUNK: usize = 64;
 
