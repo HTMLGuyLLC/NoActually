@@ -23,7 +23,7 @@ use std::time::Duration as StdDuration;
 fn at(day: u32, m: u32) -> String {
     jiff::civil::date(2026, 10, day as i8)
         .at(12, m as i8, 0, 0)
-        .to_zoned(sources::time::local_zone())
+        .to_zoned_datetime(sources::time::local_zone())
         .unwrap()
         .timestamp()
         .to_string()

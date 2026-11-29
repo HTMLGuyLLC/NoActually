@@ -4,6 +4,12 @@ All notable changes are listed here. Format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [0.5.12] - 2026-11-29
+
+### Changed
+
+- Updated jiff to 1.0 and notify to 9.
+
 ## [0.5.11] - 2026-11-25
 
 ### Security
@@ -334,7 +340,8 @@ First release.
 - Per-source consent: nothing is read until you allow it, and Forget deletes a source's data
 - `noactually` command-line tool (`sources`, `allow`, `sync`, `stats`)
 
-[Unreleased]: https://github.com/HTMLGuyLLC/NoActually/compare/v0.5.11...HEAD
+[Unreleased]: https://github.com/HTMLGuyLLC/NoActually/compare/v0.5.12...HEAD
+[0.5.12]: https://github.com/HTMLGuyLLC/NoActually/compare/v0.5.11...v0.5.12
 [0.5.11]: https://github.com/HTMLGuyLLC/NoActually/compare/v0.5.10...v0.5.11
 [0.5.10]: https://github.com/HTMLGuyLLC/NoActually/compare/v0.5.9...v0.5.10
 [0.5.9]: https://github.com/HTMLGuyLLC/NoActually/compare/v0.5.8...v0.5.9

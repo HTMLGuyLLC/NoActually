@@ -150,7 +150,11 @@ fn weekly_buckets_split_on_monday() {
     // Local noon is the same day in every timezone; a fixed UTC hour isn't.
     let noon = |day: i8| {
         rfc3339(
-            jiff::civil::date(2026, 10, day).at(12, 0, 0, 0).to_zoned(sources::time::local_zone()).unwrap().timestamp(),
+            jiff::civil::date(2026, 10, day)
+                .at(12, 0, 0, 0)
+                .to_zoned_datetime(sources::time::local_zone())
+                .unwrap()
+                .timestamp(),
         )
     };
     let (sunday, monday) = (noon(25), noon(26));
@@ -520,7 +524,7 @@ fn history_from_the_from_now_on_day_re_reads_that_day() {
     // "From now on" skipped the part of today before it, so "since today" reaches back.
     let dir = tempfile::tempdir().unwrap();
     let path = dir.path().join("a.jsonl");
-    let midnight = today().to_zoned(sources::time::local_zone()).unwrap().timestamp();
+    let midnight = today().to_zoned_datetime(sources::time::local_zone()).unwrap().timestamp();
     let earlier_today = (Timestamp::now() - SignedDuration::from_mins(1)).max(midnight);
     write_settled(&path, cc_correction("old", &rfc3339(earlier_today)));
     let all = claude_code(&dir);
@@ -1486,7 +1490,7 @@ fn forget_clears_the_source_in_every_table_that_has_one_and_nothing_else() {
 #[test]
 fn a_message_on_the_backfill_day_is_kept_and_one_just_before_it_is_not() {
     let day = jiff::civil::date(2026, 6, 15);
-    let midnight = day.to_zoned(sources::time::local_zone()).unwrap().timestamp();
+    let midnight = day.to_zoned_datetime(sources::time::local_zone()).unwrap().timestamp();
     let state = SourceState { backfill_since: Some(day), ..test_source() };
     assert!(state.wants(midnight), "the first moment of the day counts");
     assert!(state.wants(midnight + SignedDuration::from_hours(12)));
