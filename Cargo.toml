@@ -6,7 +6,7 @@ members = ["crates/engine", "crates/sources", "crates/store", "crates/cli", "app
 version = "0.5.12"
 edition = "2021"
 # Oldest Rust that builds the whole workspace, app included. CI's `msrv` job checks it.
-rust-version = "1.90"
+rust-version = "1.91"
 license = "MIT"
 authors = ["HTMLGuy LLC"]
 repository = "https://github.com/HTMLGuyLLC/NoActually"
