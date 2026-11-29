@@ -41,10 +41,27 @@ fn watched_roots(app: &App) -> Vec<PathBuf> {
     roots
 }
 
+/// Whether a watcher report should start a pass. A rescan or an error means the OS dropped events
+/// (a full buffer, a lost watch), so files may have changed without a create or modify event.
+fn wants_pass(res: &notify::Result<notify::Event>) -> bool {
+    match res {
+        Ok(e) => e.kind.is_create() || e.kind.is_modify() || e.need_rescan(),
+        Err(_) => true,
+    }
+}
+
 fn watch(app: &App, tx: &mpsc::Sender<Msg>) -> Option<RecommendedWatcher> {
     let tx = tx.clone();
+    let mut logged_error = false;
     let mut w = notify::recommended_watcher(move |res: notify::Result<notify::Event>| {
-        if res.is_ok_and(|e| e.kind.is_create() || e.kind.is_modify()) {
+        if let (Err(e), false) = (&res, logged_error) {
+            log::warn!(
+                "file watcher error, checking files now: {}",
+                shorten_home_in(&e.to_string(), std::env::home_dir().as_deref())
+            );
+            logged_error = true;
+        }
+        if wants_pass(&res) {
             let _ = tx.send(Msg::FilesChanged);
         }
     })
@@ -287,6 +304,18 @@ mod tests {
             }
         });
         tx
+    }
+
+    #[test]
+    fn a_pass_follows_changes_rescans_and_errors_but_not_reads() {
+        use notify::event::{AccessKind, CreateKind, EventKind, Flag, ModifyKind};
+        let ev = |kind| Ok(notify::Event::new(kind));
+        assert!(wants_pass(&ev(EventKind::Create(CreateKind::File))));
+        assert!(wants_pass(&ev(EventKind::Modify(ModifyKind::Any))));
+        assert!(wants_pass(&Ok(notify::Event::new(EventKind::Other).set_flag(Flag::Rescan))));
+        assert!(wants_pass(&Err(notify::Error::generic("buffer overflow"))));
+        assert!(!wants_pass(&ev(EventKind::Access(AccessKind::Any))));
+        assert!(!wants_pass(&ev(EventKind::Other)));
     }
 
     #[test]

@@ -4,11 +4,16 @@ All notable changes are listed here. Format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+### Fixed
+
+- The third-party notices list the right license for notify (CC0-1.0).
+- When the system drops file-change events, the app checks your chats within a minute.
+
 ## [0.5.12] - 2026-11-29
 
 ### Changed
 
-- Updated jiff to 1.0 and notify to 9.
+- Updated the libraries that handle dates and file watching (jiff 1.0, notify 9). The app works the same.
 - Building from source needs Rust 1.91 or later.
 
 ## [0.5.11] - 2026-11-25
