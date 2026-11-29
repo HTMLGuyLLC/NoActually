@@ -401,7 +401,7 @@ fn correction_hours(v: &View) -> Result<[i64; 24]> {
     let zone = sources::time::local_zone();
     for ts in v.rows(&sql, &[], |r| r.get::<_, String>(0))? {
         if let Some(t) = sources::time::parse(&ts) {
-            hours[t.to_zoned(zone.clone()).hour() as usize] += 1;
+            hours[t.to_zoned_datetime(zone.clone()).hour() as usize] += 1;
         }
     }
     Ok(hours)

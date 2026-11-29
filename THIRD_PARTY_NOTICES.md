@@ -112,12 +112,12 @@ These are the direct runtime dependencies from the `Cargo.toml` files (versions 
 
 | Crate | License |
 |---|---|
-| `tauri` 2.12.5 and the `tauri-plugin-*` crates (notification, autostart, positioner, dialog, single-instance, log, opener, updater) | Apache-2.0 OR MIT |
+| `tauri` 2.12.7 and the `tauri-plugin-*` crates (notification, autostart, positioner, dialog, single-instance, log, opener, updater) | Apache-2.0 OR MIT |
 | `regex`, `serde`, `serde_json`, `anyhow`, `dirs`, `rayon`, `sha2`, `log` | MIT OR Apache-2.0 |
 | `thiserror` | MIT OR Apache-2.0 |
 | `memchr`, `jiff` | Unlicense OR MIT |
 | `ruzstd`, `rusqlite` | MIT |
-| `notify` | CC0-1.0 |
+| `notify` | BSL-1.0 |
 
 `rusqlite` is built with the `bundled` feature, so it includes SQLite, which is in the public domain.
 

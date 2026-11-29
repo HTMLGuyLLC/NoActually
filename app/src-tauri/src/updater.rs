@@ -19,13 +19,13 @@ pub enum Msg {
 }
 
 const FIRST_CHECK: Duration = Duration::from_secs(60);
-const INTERVAL: Duration = Duration::from_secs(6 * 60 * 60);
+const INTERVAL: Duration = Duration::from_hours(6);
 /// How long a check for a new version may take. One stalled request would otherwise block the only
 /// update worker for good.
 const CHECK_TIMEOUT: Duration = Duration::from_secs(30);
 /// How long the download of an update may take, start to end. A stalled one would otherwise leave
 /// the app "installing" until it's restarted.
-const DOWNLOAD_TIMEOUT: Duration = Duration::from_secs(10 * 60);
+const DOWNLOAD_TIMEOUT: Duration = Duration::from_mins(10);
 /// Settings key. Anything but "off" means on, so automatic checks start enabled.
 pub const AUTO_KEY: &str = "updates.auto";
 

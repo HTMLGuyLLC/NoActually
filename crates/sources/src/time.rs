@@ -5,16 +5,16 @@
 
 use jiff::civil::Date;
 use jiff::tz::TimeZone;
-use jiff::{Timestamp, Zoned};
+use jiff::{Timestamp, ZonedDateTime};
 
 /// Today's date where the computer is.
 pub fn today() -> Date {
-    Zoned::now().date()
+    ZonedDateTime::now().date()
 }
 
 /// The date `ts` fell on where the computer is.
 pub fn local_day(ts: Timestamp) -> Date {
-    ts.to_zoned(TimeZone::system()).date()
+    ts.to_zoned_datetime(TimeZone::system()).date()
 }
 
 /// The time zone the computer is in, to look up many times with [`Timestamp::to_zoned`].
@@ -49,7 +49,7 @@ enum Fraction {
 }
 
 fn stamp(ts: Timestamp, fraction: Fraction, utc: &str) -> String {
-    let t = ts.to_zoned(TimeZone::UTC).datetime();
+    let t = ts.to_zoned_datetime(TimeZone::UTC).datetime();
     let ns = t.subsec_nanosecond();
     let frac = match fraction {
         Fraction::Millis => format!(".{:03}", ns / 1_000_000),

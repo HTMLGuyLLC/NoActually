@@ -709,7 +709,7 @@ pub async fn report_cards_delete_history(window: tauri::Window, app: State<'_, A
 }
 
 /// How long a move that didn't finish and lost the plugin waits before it is tried again while the app stays open.
-const RETRY_EVERY: Duration = Duration::from_secs(60 * 60);
+const RETRY_EVERY: Duration = Duration::from_hours(1);
 
 /// One pass of the plugin check, on its own: no other pass and no click on Turn on or Turn off changes
 /// the plugin meanwhile, so two moves never run at once. `env` is made once the pass has its turn. With

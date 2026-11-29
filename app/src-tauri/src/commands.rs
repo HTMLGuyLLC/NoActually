@@ -117,7 +117,7 @@ pub fn recent_report_cards(app: State<Arc<App>>, filter: Filter) -> Res<Vec<Rece
 
 #[tauri::command(async)]
 pub fn set_goal(app: State<Arc<App>>, kind: GoalKind, target: i64) -> Res<Goal> {
-    let now = jiff::Zoned::now();
+    let now = jiff::ZonedDateTime::now();
     lock(&app.writer).set_goal(kind, target, now.date(), now.timestamp().as_millisecond()).map_err(err)
 }
 
