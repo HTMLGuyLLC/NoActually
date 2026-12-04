@@ -112,7 +112,7 @@ These are the direct runtime dependencies from the `Cargo.toml` files (versions 
 
 | Crate | License |
 |---|---|
-| `tauri` 2.12.7 and the `tauri-plugin-*` crates (notification, autostart, positioner, dialog, single-instance, log, opener, updater) | Apache-2.0 OR MIT |
+| `tauri` 2.13.0 and the `tauri-plugin-*` crates (notification, autostart, positioner, dialog, single-instance, log, opener, updater) | Apache-2.0 OR MIT |
 | `regex`, `serde`, `serde_json`, `anyhow`, `dirs`, `rayon`, `sha2`, `log` | MIT OR Apache-2.0 |
 | `thiserror` | MIT OR Apache-2.0 |
 | `memchr`, `jiff` | Unlicense OR MIT |
@@ -123,7 +123,7 @@ These are the direct runtime dependencies from the `Cargo.toml` files (versions 
 
 ## npm packages
 
-The only runtime npm dependency besides the fonts above is `@tauri-apps/api` 2.12.4 (Apache-2.0 OR MIT). Build and test tools (Vite, Vitest, TypeScript, Biome, the Tauri CLI) are not shipped in the app.
+The only runtime npm dependency besides the fonts above is `@tauri-apps/api` 2.13.0 (Apache-2.0 OR MIT). Build and test tools (Vite, Vitest, TypeScript, Biome, the Tauri CLI) are not shipped in the app.
 
 ## Full list
 

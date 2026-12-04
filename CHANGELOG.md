@@ -4,6 +4,17 @@ All notable changes are listed here. Format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [0.5.13] - 2026-12-03
+
+### Security
+
+- Updated Tauri to 2.13, which brings the Linux build onto glib 0.22 and clears its last ignored security advisory (RUSTSEC-2024-0429).
+- Updated other dependencies to their latest compatible versions.
+
+### Changed
+
+- Building from source needs Rust 1.94 or later.
+
 ### Fixed
 
 - The third-party notices list the right license for notify (CC0-1.0).
@@ -346,7 +357,8 @@ First release.
 - Per-source consent: nothing is read until you allow it, and Forget deletes a source's data
 - `noactually` command-line tool (`sources`, `allow`, `sync`, `stats`)
 
-[Unreleased]: https://github.com/HTMLGuyLLC/NoActually/compare/v0.5.12...HEAD
+[Unreleased]: https://github.com/HTMLGuyLLC/NoActually/compare/v0.5.13...HEAD
+[0.5.13]: https://github.com/HTMLGuyLLC/NoActually/compare/v0.5.12...v0.5.13
 [0.5.12]: https://github.com/HTMLGuyLLC/NoActually/compare/v0.5.11...v0.5.12
 [0.5.11]: https://github.com/HTMLGuyLLC/NoActually/compare/v0.5.10...v0.5.11
 [0.5.10]: https://github.com/HTMLGuyLLC/NoActually/compare/v0.5.9...v0.5.10

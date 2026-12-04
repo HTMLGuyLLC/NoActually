@@ -194,8 +194,7 @@ fn starts_hidden(hidden_arg: bool, has_tray: bool) -> bool {
 /// The menu bar icon: left click toggles the quick glance, the menu does the rest.
 fn build_tray(tauri_app: &tauri::App, menu: &Menu<tauri::Wry>) -> tauri::Result<()> {
     TrayIconBuilder::with_id("tray")
-        .icon(tray_icon())
-        .icon_as_template(cfg!(target_os = "macos"))
+        .icon_templated(tray_icon())
         .tooltip("No, Actually...")
         .menu(menu)
         .show_menu_on_left_click(false)
