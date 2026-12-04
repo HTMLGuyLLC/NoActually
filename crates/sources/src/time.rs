@@ -17,7 +17,7 @@ pub fn local_day(ts: Timestamp) -> Date {
     ts.to_zoned_datetime(TimeZone::system()).date()
 }
 
-/// The time zone the computer is in, to look up many times with [`Timestamp::to_zoned`].
+/// The time zone the computer is in, to look up many times with [`Timestamp::to_zoned_datetime`].
 pub fn local_zone() -> TimeZone {
     TimeZone::system()
 }

@@ -117,7 +117,7 @@ These are the direct runtime dependencies from the `Cargo.toml` files (versions 
 | `thiserror` | MIT OR Apache-2.0 |
 | `memchr`, `jiff` | Unlicense OR MIT |
 | `ruzstd`, `rusqlite` | MIT |
-| `notify` | BSL-1.0 |
+| `notify` | CC0-1.0 |
 
 `rusqlite` is built with the `bundled` feature, so it includes SQLite, which is in the public domain.
 
