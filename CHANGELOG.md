@@ -11,6 +11,10 @@ All notable changes are listed here. Format follows [Keep a Changelog](https://k
 - Updated Tauri to 2.13, which brings the Linux build onto glib 0.22 and clears its last ignored security advisory (RUSTSEC-2024-0429).
 - Updated other dependencies to their latest compatible versions.
 
+### Changed
+
+- Building from source needs Rust 1.94 or later.
+
 ### Fixed
 
 - The third-party notices list the right license for notify (CC0-1.0).
