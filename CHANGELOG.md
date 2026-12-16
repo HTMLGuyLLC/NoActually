@@ -4,6 +4,13 @@ All notable changes are listed here. Format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [0.5.14] - 2026-12-16
+
+### Security
+
+- Updated serde_json to 1.0.157, which fixes three security advisories (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659), and replaced a yanked serde release.
+- Updated Tauri to 2.13.1 and other dependencies to their latest compatible versions.
+
 ## [0.5.13] - 2026-12-03
 
 ### Security
@@ -357,7 +364,8 @@ First release.
 - Per-source consent: nothing is read until you allow it, and Forget deletes a source's data
 - `noactually` command-line tool (`sources`, `allow`, `sync`, `stats`)
 
-[Unreleased]: https://github.com/HTMLGuyLLC/NoActually/compare/v0.5.13...HEAD
+[Unreleased]: https://github.com/HTMLGuyLLC/NoActually/compare/v0.5.14...HEAD
+[0.5.14]: https://github.com/HTMLGuyLLC/NoActually/compare/v0.5.13...v0.5.14
 [0.5.13]: https://github.com/HTMLGuyLLC/NoActually/compare/v0.5.12...v0.5.13
 [0.5.12]: https://github.com/HTMLGuyLLC/NoActually/compare/v0.5.11...v0.5.12
 [0.5.11]: https://github.com/HTMLGuyLLC/NoActually/compare/v0.5.10...v0.5.11
